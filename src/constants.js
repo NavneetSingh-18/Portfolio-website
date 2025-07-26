@@ -27,6 +27,12 @@ import wpowerbiLogo from './assets/work_logo/pow.png';;
 import wamazonLogo from './assets/work_logo/amazon.jpeg';
 import wpizzaLogo from './assets/work_logo/pizza_sales.png';
 import wTabLogo from './assets/work_logo/tab_new.png';
+import airlinesFarePredictionLogo from './assets/work_logo/Airlines_Fare_Prediction.jpeg'
+import customerChurnPredictionLogo from './assets/work_logo/Customer_Chum_Prediction.jpeg'
+import heartFailurePredictionLogo from './assets/work_logo/Heart_Failure_Prediction.jpeg'
+import rainfallPredictionLogo from './assets/work_logo/Rainfall_Prediction.jpeg'
+import spamMessagesClassifierLogo from './assets/work_logo/Spam_Messages_Classifier.jpeg'
+
 
 
 export const SkillsInfo = [
@@ -169,5 +175,55 @@ export const SkillsInfo = [
       github: "https://github.com/NavneetSingh-18/PANDAS/blob/main/Automate%20API%20Extraction%20%2B%20Appending%20Data%20%2B%20Extra%20--%20Project.ipynb",
       webapp: "https://codingmasterweb.in/",
     },
-    
-  ];  
+    {
+    id: 7,
+    title: "Airlines Fare Prediction",
+    description:
+      "A machine learning project designed to predict airline ticket fares, leveraging historical flight data and various features to forecast optimal pricing.",
+    image: airlinesFarePredictionLogo,
+    tags: ["Machine Learning", "Prediction", "Regression", "Python", "Data Analysis", "Airlines", "Fare Prediction"],
+    github: "https://github.com/NavneetSingh-18/MACHINE-LEARNING/tree/main/ML_Projects/Airlines_Fare_Prediction", 
+    webapp: null,
+  },
+  {
+    id: 8,
+    title: "Customer Churn Prediction",
+    description:
+      "A project focused on building a predictive model to identify customers at high risk of churning, enabling proactive retention strategies.",
+    image: customerChurnPredictionLogo,
+    tags: ["Machine Learning", "Prediction", "Classification", "Customer Churn", "Python", "Business Intelligence"],
+    github: "https://github.com/NavneetSingh-18/MACHINE-LEARNING/tree/main/ML_Projects/Customer_Chum_Prediction",
+    webapp: null,
+  },
+  {
+    id: 9,
+    title: "Heart Failure Prediction",
+    description:
+      "A machine learning model developed to predict the likelihood of heart failure based on clinical and patient demographic data.",
+    image: heartFailurePredictionLogo,
+    tags: ["Machine Learning", "Prediction", "Classification", "Healthcare", "Medical Data", "Python"],
+    github: "https://github.com/NavneetSingh-18/MACHINE-LEARNING/tree/main/ML_Projects/Heart_Failure_Prediction", 
+    webapp: null, 
+  },
+  {
+    id: 10,
+    title: "Rainfall Prediction",
+    description:
+      "A data science project to forecast rainfall patterns using historical weather data, useful for agriculture, water management, and disaster preparedness.",
+    image: rainfallPredictionLogo,
+    tags: ["Machine Learning", "Prediction", "Time Series", "Weather Forecasting", "Python", "Data Analysis"],
+    github: "https://github.com/NavneetSingh-18/MACHINE-LEARNING/tree/main/ML_Projects/Rainfall_Prediction",
+    webapp: null, 
+  },
+  {
+    id: 11,
+    title: "Spam Messages Classifier",
+    description:
+      "A natural language processing (NLP) project to classify text messages as spam or legitimate, improving digital communication security.",
+    image: spamMessagesClassifierLogo,
+    tags: ["Machine Learning", "Classification", "NLP", "Text Processing", "Spam Detection", "Python"],
+    github: "https://github.com/NavneetSingh-18/MACHINE-LEARNING/tree/main/ML_Projects/Spam_Messages_Classifier",
+    webapp: null,
+  },
+  ];
+  
