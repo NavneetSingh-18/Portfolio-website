@@ -31,63 +31,64 @@ const Education = () => {
           >
             {/* Timeline Circle */}
             <div
-              className={`absolute sm:left-1/2 left-0 transform -translate-x-1/2 rounded-full flex justify-center items-center z-10 ${
-                edu.id === 0
-                  ? 'dtu-logo-container-circle'
-                  : 'bg-gray-400 border-4 border-[#8245ec] w-12 h-12 sm:w-16 sm:h-16'
-              }`}
+              className={`absolute sm:left-1/2 left-0 transform -translate-x-1/2 rounded-full flex justify-center items-center z-10 bg-gray-400 border-4 border-[#8245ec] w-12 h-12 sm:w-16 sm:h-16`}
             >
               <img
                 src={edu.img}
                 alt={edu.school}
-                className={`w-full h-full rounded-full p-1 ${
-                  edu.id === 0 ? 'dtu-logo-image' : 'object-cover'
-                }`}
+                className={`w-full h-full rounded-full p-1 object-contain`}
               />
             </div>
 
             {/* Content Section */}
             <div
-              className={`w-full sm:max-w-md p-4 sm:p-8 rounded-2xl shadow-2xl border border-white bg-gray-900 backdrop-blur-md shadow-[0_0_20px_1px_rgba(130,69,236,0.3)] ${
+              className={`w-full sm:max-w-md p-6 sm:p-8 rounded-2xl shadow-2xl border border-white bg-gray-900 backdrop-blur-md shadow-[0_0_20px_1px_rgba(130,69,236,0.3)] ${
                 index % 2 === 0 ? "sm:ml-0" : "sm:mr-0"
               } sm:ml-44 sm:mr-44 ml-8 transform transition-transform duration-300 hover:scale-105`}
             >
               {/* Flex container for image and text */}
               <div className="flex items-center space-x-6">
-                {/* School Logo/Image */}
+                {/* School Logo/Image Container */}
                 <div
-                  className={`rounded-md overflow-hidden flex justify-center items-center ${
-                    edu.id === 0
-                      ? 'dtu-logo-container-card'
-                      : 'w-24 h-16 bg-white'
-                  }`}
+                  className={`flex-shrink-0 rounded-md overflow-hidden flex justify-center items-center w-20 h-20 bg-white`}
                 >
                   <img
                     src={edu.img}
                     alt={edu.school}
-                    className={`w-full h-full ${
-                      edu.id === 0 ? 'dtu-logo-image' : 'object-cover'
-                    }`}
+                    className={`w-full h-full object-contain p-1`}
                   />
                 </div>
 
                 {/* Degree, School Name, and Date */}
                 <div className="flex flex-col justify-between">
                   <div>
-                    <h3 className="text-xl sm:text-xl font-semibold text-white">
+                    <h3 className="text-xl sm:text-2xl font-semibold text-white">
                       {edu.degree}
                     </h3>
-                    <h4 className="text-md sm:text-sm text-gray-300">
+                    <h4 className="text-md sm:text-lg text-gray-300">
                       {edu.school}
                     </h4>
                   </div>
-                  {/* Date at the bottom */}
                   <p className="text-sm text-gray-500 mt-2">{edu.date}</p>
                 </div>
               </div>
 
               <p className="mt-4 text-gray-400 font-bold">Grade: {edu.grade}</p>
               <p className="mt-4 text-gray-400">{edu.desc}</p>
+              
+              {/* CERTIFICATE BUTTON */}
+              {edu.certificateLink && (
+                <div className="mt-6 text-center sm:text-left"> {/* Adjusted margin-top and alignment */}
+                  <a
+                    href={edu.certificateLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block px-6 py-2 bg-purple-600 text-white font-semibold rounded-lg shadow-md hover:bg-purple-700 transition-all duration-300"
+                  >
+                    View Certificate
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         ))}
