@@ -16,10 +16,10 @@ import rLogo from './assets/tech_logo/r.png';
 // Education Section Logo's
 import dtulogo from './assets/education_logo/DTU.png'
 import gpslogo from './assets/education_logo/GPS.png'
-import certificate from './assets/education_logo/DATA ANALYST.png'
+import certificate from './assets/education_logo/logo.webp'
 
 // 1. IMPORT THE FULL-SIZE CERTIFICATE IMAGE HERE
-import fullCertificateImage from './assets/education_logo/Full_Certificate_Data_Analyst.png';
+import fullCertificateImage from './assets/education_logo/Certificate of Completion.jpg';
 
 
 // Project Section Logo's
@@ -81,10 +81,10 @@ export const education = [
     {
         id: 0,
         img: certificate,
-        school: "ALEXANDER FREBERG",
+        school: "NAVNEET SINGH",
         date: "June 2025 - August 2025",
-        desc: "This certificate represents the successful completion of an intensive, hands-on program focused on core data analytics competencies.",
-        degree: "Data Analytics Bootcamp Certification",
+        desc: "This certificate was awarded by microsoft for demonstrating proficiency in data analytics: Power BI and SQL.",
+        degree: "Microsoft Certified: Data Analyst Associate ",
         // 2. ADD THIS LINE TO LINK THE FULL CERTIFICATE
         certificateLink: fullCertificateImage, 
     },

@@ -1,5 +1,4 @@
 import React, { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -7,44 +6,39 @@ const Contact = () => {
   const form = useRef();
   const [isSent, setIsSent] = useState(false);
 
-  const sendEmail = (e) => {
-    e.preventDefault();
+const sendEmail = async (e) => {
+  e.preventDefault();
 
-    emailjs
-      .sendForm(
-        "service_6se7o1v",  // Replace with your EmailJS Service ID
-        "template_6pftt7f",  // Replace with your EmailJS Template ID
-        form.current,
-        "i9EDg31h5TCBs9x7I"  // Replace with your EmailJS Public Key
-      )
-      .then(
-        () => {
-          setIsSent(true);
-          form.current.reset(); // Reset form fields after sending
-          toast.success("Message sent successfully! ✅", {
-            position: "top-right",
-            autoClose: 3000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "dark",
-          });
-        },
-        (error) => {
-          console.error("Error sending message:", error);
-          toast.error("Failed to send message. Please try again.", {
-            position: "top-right",
-            autoClose: 3000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "dark",
-          });
-        }
-      );
-  };
+  const formData = new FormData(form.current);
+
+  try {
+    const response = await fetch("https://formspree.io/f/xzdkberk", {
+      method: "POST",
+      body: formData,
+      headers: {
+        Accept: "application/json",
+      },
+    });
+
+    if (response.ok) {
+      form.current.reset();
+
+      toast.success("Message sent successfully! ✅", {
+        position: "top-right",
+        autoClose: 3000,
+        theme: "dark",
+      });
+    } else {
+      throw new Error("Failed");
+    }
+  } catch (error) {
+    toast.error("Failed to send message. Please try again.", {
+      position: "top-right",
+      autoClose: 3000,
+      theme: "dark",
+    });
+  }
+};
 
   return (
     <section
@@ -69,21 +63,21 @@ const Contact = () => {
           Connect With Me <span className="ml-1">🚀</span>
         </h3>
 
-        <form ref={form} onSubmit={sendEmail} className="mt-4 flex flex-col space-y-4">
-          <input
-            type="email"
-            name="user_email"
-            placeholder="Your Email"
-            required
-            className="w-full p-3 rounded-md bg-[#131025] text-white border border-gray-600 focus:outline-none focus:border-purple-500"
-          />
-          <input
-            type="text"
-            name="user_name"
-            placeholder="Your Name"
-            required
-            className="w-full p-3 rounded-md bg-[#131025] text-white border border-gray-600 focus:outline-none focus:border-purple-500"
-          />
+    <form ref={form} onSubmit={sendEmail} className="mt-4 flex flex-col space-y-4">
+  <input
+    type="email"
+    name="_replyto"
+    placeholder="Your Email"
+    required
+    className="w-full p-3 rounded-md bg-[#131025] text-white border border-gray-600 focus:outline-none focus:border-purple-500"
+  />
+  <input
+    type="text"
+    name="name"
+    placeholder="Your Name"
+    required
+    className="w-full p-3 rounded-md bg-[#131025] text-white border border-gray-600 focus:outline-none focus:border-purple-500"
+  />
           <input
             type="text"
             name="subject"
